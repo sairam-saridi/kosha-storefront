@@ -2,21 +2,33 @@
 import { icons } from "../icons";
 
 export default function Header() {
-    return (
-        <header className="bg-white fixed top-0 left-0 z-50 w-full h-25 flex items-center justify-between px-10 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
 
-            <img
+    const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+    });
+    };
+
+    return (
+        <header className="bg-white fixed top-0 left-0 z-50 w-full h-[8%] flex items-center justify-between px-10 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+            <div arai-label="logo-section" className="flex items-end gap-0">
+                 <img
                 src="/logo.png"
                 alt="kosha logo"
-                className="w-20 h-20 object-contain shrink-0 ml-14 drop-shadow-[3px_5px_5px_rgba(0,0,0,0.35)] hover:scale-130 transition-transform duration-300 cursor-pointer"
+                className="w-18 h-18 object-contain shrink-0 ml-0 mb-2 ml-15 drop-shadow-[3px_5px_5px_rgba(0,0,0,0.35)] hover:scale-130 transition-transform duration-300 cursor-pointer"
             />
+                <p className="text-[40px] font-medium mt-4 absolute ml-30  [text-shadow:0px_6px_4px_rgba(0,0,0,0.4)]">osha</p>
+            </div>
 
-            <nav className="flex items-center justify-center gap-5 whitespace-nowrap text-[24px] w-150 h-full"> 
-                <a className="hover:bg-red-500 h-full flex items-center hover:text-white px-4" href="#home">Home</a>
-                <a className="hover:bg-green-500 h-full flex items-center hover:text-white px-4" href="#shop">Shop</a>
-                <a className="hover:bg-blue-500 h-full flex items-center hover:text-white px-4" href="#deals">Deals</a>
-                <a className="hover:bg-yellow-500 h-full flex items-center hover:text-white px-4" href="#newArrivals">New Arrivals</a>
-                <a className="hover:bg-violet-500 h-full flex items-center hover:text-white px-4" href="#contact">Contact</a>
+            <nav className="flex items-center justify-center gap-0 ml-40 whitespace-nowrap text-[24px] w-150 h-full">
+                <button className="hover:bg-red-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("home")}>Home</button>
+                <button className="hover:bg-green-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("shop")}>Shop</button>
+                <button className="hover:bg-blue-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("deals")}>Deals</button>
+                <button className="hover:bg-yellow-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("new-arrivals")}>
+                    New Arrivals
+                </button>
+                <button className="hover:bg-violet-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("contact")}>Contact</button>
             </nav>
 
             <form
@@ -33,16 +45,17 @@ export default function Header() {
                     className="w-full text-3xl border-none outline-none placeholder:text-2xl"
                 />
             </form>
-
-            <div className="shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-green-100 [&>svg]:w-8 [&>svg]:h-8 cursor-pointer hover:border hover:bordr-gray-100">
-                {icons.person}
-            </div>
-
-            <div className="shrink-0 w-30 h-10 flex items-center justify-center text-3xl">
-                <button className="flex items-center gap-2 [&>svg]:w-12 [&>svg]:h-12 cursor-pointer hover:drop-shadow-[2px_3px_3px_rgba(0,0,0,0.2)]">
+            
+            <div className="mr-30 shrink-0 w-30 h-10 flex items-center justify-center text-2xl">
+                <button className="flex items-center gap-0 [&>svg]:w-10 [&>svg]:h-10 cursor-pointer hover:drop-shadow-[2px_3px_3px_rgba(0,0,0,0.2)]">
                     {icons.cart}
                     Cart
                 </button>
+            </div>
+
+            <div className="shrink-0 w-45 h-15 mr-10 text-xl flex items-center justify-center [&>svg]:rounded-full [&>svg]:bg-green-100 [&>svg]:w-10   [&>svg]:h-10 cursor-pointer [&>svg]:hover:border [&>svg]:hover:bordr-gray-100">
+                {icons.person}
+                <p>My Account</p>
             </div>
 
         </header>

@@ -1,7 +1,17 @@
-
+import { useState } from "react";
 import { icons } from "../icons";
 
 export default function Header() {
+
+    const [activeNav,setActiveNav] = useState("home");
+
+    const navItems = [
+        { name: "Home", id: "home", color: "border-red-500", hover: "hover:bg-red-500" },
+        { name: "Shop", id: "shop", color: "border-green-500", hover: "hover:bg-green-500" },
+        { name: "Deals", id: "deals", color: "border-blue-500", hover: "hover:bg-blue-500" },
+        { name: "New Arrivals", id: "new-arrivals", color: "border-yellow-500", hover: "hover:bg-yellow-500" },
+        { name: "Contact", id: "contact", color: "border-violet-500", hover: "hover:bg-violet-500" },
+        ];
 
     const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
@@ -22,15 +32,28 @@ export default function Header() {
             </div>
 
             <nav className="flex items-center justify-center gap-0 ml-40 whitespace-nowrap text-[24px] w-150 h-full">
-                <button className="hover:bg-red-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("home")}>Home</button>
-                <button className="hover:bg-green-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("shop")}>Shop</button>
-                <button className="hover:bg-blue-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("deals")}>Deals</button>
-                <button className="hover:bg-yellow-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("new-arrivals")}>
-                    New Arrivals
-                </button>
-                <button className="hover:bg-violet-500 h-full flex items-center hover:text-white px-4" onClick={() => scrollToSection("contact")}>Contact</button>
+               {navItems.map((item) => (
+                    <button
+                        key={item.id}
+                        className={`h-full flex items-center px-4 cursor-pointer
+                        ${item.hover} hover:text-white transition-colors duration-200`}
+                        onClick={() => {
+                        setActiveNav(item.id);
+                        scrollToSection(item.id);
+                        }}
+                    >
+                        <span
+                        className={`border-b-[5px] pb-1 ${
+                            activeNav === item.id
+                            ? item.color
+                            : "border-transparent"
+                        }`}
+                        >
+                        {item.name}
+                        </span>
+                    </button>
+                    ))}
             </nav>
-
             <form
                 className="flex  justifiy-center items-center shrink p-4 w-[410px] h-12 rounded-full gap-2 bg-gray-100 hover:border hover:bordr-gray-100"
                 onSubmit={(e) => e.preventDefault()}

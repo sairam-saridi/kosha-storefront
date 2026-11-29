@@ -17,12 +17,12 @@ export default function SidePanel()
     ]
 
     return (
-        <aside className="bg-gray-200 top-23 w-[18%] fixed z-40 h-[88%] ml-2 rounded-3xl flex flex-col items-start px-10 pb-10 gap-2 border-4 border-double border-gray-400 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div aria-label="app-name" className="flex items-center pb-2 text-center fixed bg-gray-200 w-[17%] self-center shadow-[0_2px_5px_rgba(0,0,0,0.10)]">
+        <aside className="bg-white top-23 w-[18%]  z-40 h-[88%] ml-2 rounded-3xl flex flex-col items-start px-8 pb-10 gap-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+            <div aria-label="app-name" className="flex items-center  pb-2 border-none text-[35px] text-center gap-1 w-full shadow-[0_2px_5px_rgba(0,0,0,0.10)] [&>svg]:w-8 [&>svg]:h-8">
                 {icons.filter}
                 <h1>Filter</h1>
             </div>
-            <div className="flex flex-col mt-30" aria-label="categories-container">
+            <div className="flex flex-col " aria-label="categories-container">
                 <h2 className="text-[20px] font-medium">Categories</h2>
 
                 {categories.map((category) => (

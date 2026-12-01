@@ -48,5 +48,10 @@ export const icons = {
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000">
             <path d="M5,20V13H3V11H9v2H7v7H5ZM5,9V4H7V9H5ZM9,9V7h2V4h2V7h2V9H9Zm2,11V11h2v9H11Zm6,0V17H15V15h6v2H19v3H17Zm0-7V4h2v9H17Z"/>
         </svg>
-    )
+    ),
+    delete: (
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="19px" width="19px" fill="#000000">
+            <path d="M9.4,16.5L12,13.9l2.6,2.6L16,15.1l-2.6-2.6L16,9.9L14.6,8.5L12,11.1L9.4,8.5L8,9.9l2.6,2.6L8,15.1l1.4,1.4ZM7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM7,6V19V6Z"/>
+        </svg>
+    ),
 }

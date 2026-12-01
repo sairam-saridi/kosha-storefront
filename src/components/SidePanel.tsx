@@ -12,7 +12,6 @@ export default function SidePanel() {
         { name: "Electronics", icon: icons.electronics },
         { name: "Accessories", icon: icons.accessories },
         { name: "clothing", icon: icons.clothing },
-        { name: "Home", icon: icons.home },
         { name: "Sports", icon: icons.sports }
     ];
 
@@ -43,13 +42,42 @@ export default function SidePanel() {
 
                 {/* Filter Heading */}
                 <div className="
+                    sticky top-0 z-50
+                    bg-white
                     flex items-center pb-2
-                    text-[35px] text-center gap-1 w-full
+                    text-[30px] text-center gap-1 w-full
                     shadow-[0_2px_5px_rgba(0,0,0,0.10)]
-                    [&>svg]:w-8 [&>svg]:h-8
+                    [&>svg]:w-6 [&>svg]:h-6
                 ">
                     {icons.filter}
                     <h1>Filter</h1>
+                </div>
+
+                 {/* Price Filter */}
+                <div
+                    aria-label="filter-by-price"
+                    className="w-full flex flex-col gap-2"
+                >
+
+                    <h2 className="text-[20px] font-medium">
+                        Price Range
+                    </h2>
+
+                    <input
+                        type="range"
+                        min="0"
+                        max="100000"
+                        step="500"
+                        value={maxPrice}
+                        onChange={(e) => setMaxPrice(Number(e.target.value))}
+                        className="w-full cursor-pointer h-3 accent-blue-600"
+                    />
+
+                    <div className="flex justify-between text-base font-semibold">
+                        <span>₹0</span>
+                        <span>₹{maxPrice.toLocaleString("en-IN")}</span>
+                    </div>
+
                 </div>
 
                 {/* Categories */}
@@ -79,33 +107,6 @@ export default function SidePanel() {
                             {category.name}
                         </button>
                     ))}
-
-                </div>
-
-                {/* Price Filter */}
-                <div
-                    aria-label="filter-by-price"
-                    className="w-full flex flex-col gap-2"
-                >
-
-                    <h2 className="text-[20px] font-medium">
-                        Filter by Price
-                    </h2>
-
-                    <input
-                        type="range"
-                        min="0"
-                        max="100000"
-                        step="500"
-                        value={maxPrice}
-                        onChange={(e) => setMaxPrice(Number(e.target.value))}
-                        className="w-full cursor-pointer h-3 accent-blue-600"
-                    />
-
-                    <div className="flex justify-between text-base font-semibold">
-                        <span>₹0</span>
-                        <span>₹{maxPrice.toLocaleString("en-IN")}</span>
-                    </div>
 
                 </div>
 

@@ -23,7 +23,7 @@ const products: Product[] = [
         id: 2,
         image: "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
         name: "Apple MacBook Pro 14 Inch Space Grey",
-        rating: 4,
+        rating: 2,
         price: 149999,
     },
     {
@@ -191,7 +191,7 @@ const products: Product[] = [
         id: 26,
         image: "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/thumbnail.webp",
         name: "Huawei MateBook X Pro",
-        rating: 5,
+        rating: 2,
         price: 74999,
     },
     {
@@ -233,7 +233,7 @@ const products: Product[] = [
         id: 32,
         image: "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/thumbnail.webp",
         name: "Green and Black Glasses",
-        rating: 5,
+        rating: 2,
         price: 799,
     },
     {
@@ -247,7 +247,7 @@ const products: Product[] = [
         id: 34,
         image: "https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp",
         name: "Powder Canister",
-        rating: 4,
+        rating: 1,
         price: 699,
     },
     {
@@ -289,7 +289,7 @@ const products: Product[] = [
         id: 40,
         image: "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/thumbnail.webp",
         name: "Men Check Shirt",
-        rating: 4,
+        rating: 1,
         price: 1099,
     },
     {
@@ -303,7 +303,7 @@ const products: Product[] = [
         id: 42,
         image: "https://cdn.dummyjson.com/product-images/mens-watches/rolex-datejust/thumbnail.webp",
         name: "Rolex Datejust",
-        rating: 5,
+        rating: 2,
         price: 99999,
     },
     {
@@ -352,7 +352,7 @@ const products: Product[] = [
         id: 49,
         image: "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp",
         name: "New DELL XPS 13 9300 Laptop",
-        rating: 4,
+        rating: 1,
         price: 89999,
     },
     {
@@ -492,14 +492,14 @@ const products: Product[] = [
         id: 69,
         image: "https://cdn.dummyjson.com/product-images/sports-accessories/metal-baseball-bat/thumbnail.webp",
         name: "Metal Baseball Bat",
-        rating: 4,
+        rating: 1,
         price: 1599,
     },
     {
         id: 70,
         image: "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/thumbnail.webp",
         name: "Tennis Ball",
-        rating: 5,
+        rating: 2,
         price: 299,
     },
     {

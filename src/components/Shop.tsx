@@ -1,8 +1,15 @@
 import SidePanel from "./SidePanel";
 import SortBy from "./SortBy";
-import trimmerImage from "../assets/trimmer.jpeg"
+import products, {type Product } from "../data/products.ts";
+import ViewDetails from "./ViewDeatils";
+import Cart from "./Cart";
+import { useState } from "react";
 
 export default function Shop() {
+
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+    const [cartItems, setCartItems] = useState<Product[]>([]);
+
     return (
         <section
             aria-label="shop-section"
@@ -32,20 +39,65 @@ export default function Shop() {
 
                 <div aria-label="products-container" className="grid grid-cols-4 gap-4">
                     {/* Product cards will appear here */}
-                    <div className="bg-white p-4 rounded-lg shadow-md">
-                        <img src={trimmerImage} alt="Product" className="w-full h-60 object-full mb-2" />
-                        <h3 className="text-lg font-semibold w-full truncate h-8" title="GRENARO Mic for YouTube Wireless, 3-Level Adjustable Noise Reduction Mic Wireless,S12 Wireless Microphone for Youtubers with LED Indicator Light (Single Channel Type-C Port Version)">
-                            GRENARO Mic for YouTube Wireless, 3-Level Adjustable Noise Reduction Mic Wireless,S12 Wireless Microphone for Youtubers with LED Indicator Light (Single Channel Type-C Port Version)
-                        </h3>
-                        <p className="mb-2">Rating: 4.5/5</p>
-                        <p className="text-xl font-bold mb-1">₹1,999</p>
-                        <div className="flex gap-2">
-                            <button className="mt-2 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition cursor-pointer">Add to Cart</button>
-                            <button className="mt-2 w-full bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300 transition cursor-pointer">View Details</button>
+                     {products.map((product) => (
+                        <div
+                            key={product.id}
+                            className="bg-white p-4 rounded-lg shadow-md"
+                        >
+                            <img
+                                src={product.image}
+                                alt={product.name}
+                                className="w-full h-60 object-contain mb-2"
+                                loading="lazy"
+                            />
+
+                            <h3
+                                className="text-lg font-semibold w-full truncate h-8"
+                                title={product.name}
+                            >
+                                {product.name}
+                            </h3>
+
+                            <div className="mb-2 flex items-center gap-1">
+                                <div className="flex">
+                                    {Array.from({ length: 5 }, (_, index) => (
+                                        <span
+                                            key={index}
+                                            className={
+                                                index < product.rating
+                                                    ? "text-amber-400"
+                                                    : "text-gray-300"
+                                            }
+                                        >
+                                            ★
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <span className="text-sm text-gray-700">
+                                    {product.rating}
+                                </span>
+                            </div>
+
+                            <p className="text-xl font-bold mb-1">
+                                ₹{product.price.toLocaleString("en-IN")}
+                            </p>
+
+                            <div className="flex gap-2">
+                                <button onClick={() => setCartItems([...cartItems, product])} className="mt-2 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition cursor-pointer">
+                                    Add to Cart
+                                </button>
+
+                                <button onClick={() => setSelectedProduct(product)} className="mt-2 w-full bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300 transition cursor-pointer">
+                                    View Details
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                    ))}
                 </div>
             </div>
+            {selectedProduct && (<ViewDetails  product={selectedProduct} onClose={() => setSelectedProduct(null)} />)}
+            {cartItems.length > 0 && (<Cart cartItems={cartItems} />)} 
         </section>
     );
 }

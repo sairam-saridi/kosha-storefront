@@ -19,7 +19,7 @@ export default function SidePanel() {
 
         /* OUTER PANEL: STICKY */
         <aside className="
-            sticky top-40 z-40 self-start
+            sticky top-0 z-40 self-start
             w-full
             h-[calc(88vh-6rem)]
             overflow-hidden

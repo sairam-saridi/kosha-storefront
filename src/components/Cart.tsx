@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { icons } from "../icons.tsx";
-import trimmerImage from "./assets/trimmer.jpeg"
-export default function Cart()
+import type { Product } from "../data/products.ts";
+
+interface CartProps {
+  cartItems: Product[];
+}
+
+export default function Cart({ cartItems }: CartProps)
 {
       const [quantity, setQuantity] = useState(1);
-      
+      const [cart, setCart] = useState<Product[]>(cartItems);
+
+
     return (
         <div aria-label="cart-container"  
          className="fixed inset-0 z-100 bg-[rgba(60,40,55,0.35)] backdrop-blur-sm flex justify-center items-center p-5">
@@ -16,13 +23,32 @@ export default function Cart()
         <div aria-label="shopping-cart" className="bg-white w-[75%] p-8 rounded-xl overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
           <h1 className="text-[45px] font-medium mb-4">Shopping Cart</h1>
           <hr className="border-gray-200 shadow-lg mb-8"></hr> 
-          <section className="flex gap-4 w-full h-58 border-b-[3px] border-gray-200 pb-4 mb-10">
-            <img src={trimmerImage} alt="Product" className="w-[20%] h-55 object-fill" />
-            <section className="w-[80%] h-55 flex flex-col gap-2 justify-between">
-              <h3 className=" w-full text-2xl font-normal">ROSIER A2 Gir Cow Ghee (250 ml) | Traditional Bilona Method A2 Cow Ghee | Grassfed, Pure and Healthy Desi Cow Ghee (Glass Bottle - 250 ML)
-by ROSIER</h3>
-              <p className="text-lg">Rating: 4.5/5</p>
-              <p className="text-xl font-bold">₹1,999</p>
+          {cart.map((item) => (
+            <section className="flex gap-4 w-full h-58 border-b-[3px] border-gray-200 pb-4 mb-10">
+              <img  src={item.image} alt={item.name} className="w-[20%] h-55 object-fill" />
+              <section className="w-[80%] h-55 flex flex-col gap-2 justify-between">
+                <h3 className=" w-full text-2xl font-normal">{item.name}</h3>
+                <div className="flex items-center gap-2">
+                  <div className="flex text-3xl">
+                      {Array.from({ length: 5 }, (_, index) => (
+                          <span
+                              key={index}
+                              className={
+                                  index < item.rating
+                                      ? "text-amber-400"
+                                      : "text-gray-300"
+                              }
+                          >
+                              ★
+                          </span>
+                      ))}
+                  </div>
+
+                  <span className="text-2xl text-gray-700">
+                      {item.rating}
+                  </span>
+                </div>
+                <p className="text-xl font-bold">₹{item.price.toLocaleString("en-IN")}</p>
                 <div className="w-[130px] h-[40px] rounded-full border-[3px] border-[#F4D21F] bg-white flex items-center justify-between px-3">
                   <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="text-2xl font-semibold text-black leading-none cursor-pointer">
                     −
@@ -34,12 +60,13 @@ by ROSIER</h3>
                     +
                   </button>
               </div>
-              <button className="w-30 h-10 flex justify-center items-center hover:bg-blue-100 gap-1 text-blue-500 font-semibold cursor-pointer [&_svg]:stroke-current">
+              <button onClick={() => setCart(cart => cart.filter((i) => i.id !== item.id))} className="w-30 h-10 flex justify-center items-center hover:bg-blue-100 gap-1 text-blue-500 font-semibold cursor-pointer [&_svg]:stroke-current">
                 {icons.delete}
                 Remove
-            </button>
+              </button>
             </section>
           </section>
+        ))}
         </div>
         <div aria-label="sub-total" className="flex flex-col bg-white w-[25%] h-50 p-4 flex flex-col gap-4 rounded-xl  shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
             <h2 className="text-2xl mt-4 mb-4">Subtotal({quantity} items): ₹{quantity * 1999}.00</h2>

@@ -2,13 +2,15 @@ import SidePanel from "./SidePanel";
 import SortBy from "./SortBy";
 import products, {type Product } from "../data/products.ts";
 import ViewDetails from "./ViewDeatils";
-import Cart from "./Cart";
 import { useState } from "react";
 
-export default function Shop() {
+interface ShopProps {
+    addToCart: (product: Product) => void;
+}
+
+export default function Shop({ addToCart }: ShopProps) {
 
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-    const [cartItems, setCartItems] = useState<Product[]>([]);
 
     return (
         <section
@@ -84,7 +86,12 @@ export default function Shop() {
                             </p>
 
                             <div className="flex gap-2">
-                                <button onClick={() => setCartItems([...cartItems, product])} className="mt-2 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition cursor-pointer">
+                                <button
+                                    onClick={() => addToCart(product)}
+                                    className="mt-2 w-full bg-blue-600 text-white
+                                        py-2 rounded hover:bg-blue-700
+                                        transition cursor-pointer"
+                                >
                                     Add to Cart
                                 </button>
 
@@ -97,7 +104,6 @@ export default function Shop() {
                 </div>
             </div>
             {selectedProduct && (<ViewDetails  product={selectedProduct} onClose={() => setSelectedProduct(null)} />)}
-            {cartItems.length > 0 && (<Cart cartItems={cartItems} />)} 
         </section>
     );
 }

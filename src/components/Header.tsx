@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { icons } from "../icons";
 
-export default function Header() {
+interface HeaderProps {
+    onOpenCart: () => void;
+    cartCount: number;
+}
+
+export default function Header({ onOpenCart, cartCount }: HeaderProps) {
 
     const [activeNav,setActiveNav] = useState("home");
 
@@ -70,12 +75,27 @@ export default function Header() {
             </form>
             
             <div className="mr-30 shrink-0 w-30 h-10 flex items-center justify-center text-2xl">
-                <button className="flex items-center gap-0 [&>svg]:w-10 [&>svg]:h-10 cursor-pointer hover:drop-shadow-[2px_3px_3px_rgba(0,0,0,0.2)]">
+                <button
+                    onClick={onOpenCart}
+                    className="relative flex items-center gap-0
+                        [&>svg]:w-10 [&>svg]:h-10 cursor-pointer
+                        hover:drop-shadow-[2px_3px_3px_rgba(0,0,0,0.2)]"
+                >
                     {icons.cart}
                     Cart
+
+                    {cartCount > 0 && (
+                        <span className="absolute -top-2 -right-4
+                            min-w-6 h-6 px-1 rounded-full
+                            bg-red-500 text-white text-sm
+                            font-semibold flex items-center justify-center"
+                        >
+                            {cartCount}
+                        </span>
+                    )}
+
                 </button>
             </div>
-
             <div className="shrink-0 w-45 h-15 mr-10 text-xl flex items-center justify-center [&>svg]:rounded-full [&>svg]:bg-green-100 [&>svg]:w-10   [&>svg]:h-10 cursor-pointer [&>svg]:hover:border [&>svg]:hover:bordr-gray-100">
                 {icons.person}
                 <p>My Account</p>
